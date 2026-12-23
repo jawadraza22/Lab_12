@@ -1,0 +1,115 @@
+RAW DATA
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 17379 entries, 0 to 17378
+Data columns (total 17 columns):
+ #   Column      Non-Null Count  Dtype  
+---  ------      --------------  -----  
+ 0   instant     17379 non-null  int64  
+ 1   dteday      17379 non-null  object 
+ 2   season      17379 non-null  int64  
+ 3   yr          17379 non-null  int64  
+ 4   mnth        17379 non-null  int64  
+ 5   hr          17379 non-null  int64  
+ 6   holiday     17379 non-null  int64  
+ 7   weekday     17379 non-null  int64  
+ 8   workingday  17379 non-null  int64  
+ 9   weathersit  17379 non-null  int64  
+ 10  temp        17379 non-null  float64
+ 11  atemp       17379 non-null  float64
+ 12  hum         17379 non-null  float64
+ 13  windspeed   17379 non-null  float64
+ 14  casual      17379 non-null  int64  
+ 15  registered  17379 non-null  int64  
+ 16  cnt         17379 non-null  int64  
+dtypes: float64(4), int64(12), object(1)
+memory usage: 2.3+ MB
+
+Missing values by column
+ instant       0
+dteday        0
+season        0
+yr            0
+mnth          0
+hr            0
+holiday       0
+weekday       0
+workingday    0
+weathersit    0
+temp          0
+atemp         0
+hum           0
+windspeed     0
+casual        0
+registered    0
+cnt           0
+dtype: int64
+Duplicate rows: 0
+Rows before cleaning: 17379
+Missing prior hour: 76
+Missing prior week: 304
+Missing both: 11
+Rows after cleaning: 17010
+Rows removed: 369
+
+CHRONOLOGICAL PARTITIONS
+Training 10206 2011-01-08 00:00:00 to 2012-03-19 17:00:00 | class 0: 4630 | class 1: 5576
+Validation 3402 2012-03-19 18:00:00 to 2012-08-08 17:00:00 | class 0: 988 | class 1: 2414
+Test 3402 2012-08-08 18:00:00 to 2012-12-31 23:00:00 | class 0: 1086 | class 1: 2316
+
+TRAINING ONLY: hourly means by day type (0 = off, 1 = workday)
+workday       0       1
+hour                   
+0         71.39   29.21
+1         54.12   13.54
+2         43.15    7.49
+3         21.16    4.30
+4          6.75    4.72
+5          6.92   19.86
+6         13.80   80.46
+7         31.69  224.65
+8         76.86  375.63
+9        126.31  192.74
+10       193.88  104.97
+11       239.91  121.40
+12       285.09  153.84
+13       293.04  152.09
+14       288.41  140.21
+15       288.32  151.05
+16       283.78  222.58
+17       254.03  406.84
+18       222.64  380.23
+19       182.58  266.72
+20       136.53  192.59
+21       111.54  147.40
+22        93.18  109.34
+23        68.31   68.73
+
+Training correlations with cnt
+last_hour    0.830
+last_week    0.843
+dtype: float64
+Training input ranges
+      hour  workday  last_hour  last_week
+min     0        0          1          1
+max    23        1        782        651
+
+VALIDATION MAE (rentals/hour)
+Training median (115): 198.380071
+Linear Regression: 28.987754
+
+VALIDATION | primary = recall | tie-break = precision
+Logistic Regression   recall=0.989229 precision=0.964459 TN=900 FP=88 FN=26 TP=2388
+Decision Tree         recall=0.991715 precision=0.945871 TN=851 FP=137 FN=20 TP=2394
+Random Forest         recall=0.988815 precision=0.960563 TN=890 FP=98 FN=27 TP=2387
+SVM                   recall=0.990886 precision=0.961415 TN=892 FP=96 FN=22 TP=2392
+Selected: Decision Tree
+
+RESERVED TEST
+MAE: 28.623853 rentals/hour
+Recall: 0.989206
+Precision: 0.931301
+Confusion matrix: actual rows, predicted columns, class order [0, 1]
+[[ 917  169]
+ [  25 2291]]
+
+Saved model/models.joblib and model/test_predictions.csv

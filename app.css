@@ -1,0 +1,70 @@
+/* Keep Streamlit's keyboard-accessible form controls and responsive columns. */
+[data-testid="stMainBlockContainer"] {
+    max-width: 1090px;
+    padding: 2.6rem 2.8rem 2rem;
+}
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stAppViewContainer"] { border-top: 4px solid #006759; }
+.mast { margin: 0 0 12px; }
+.mast .brand, .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.45px;
+}
+.mast .brand { display:flex; gap:11px; align-items:center; color:#006759; }
+.mast h1 {
+    margin: 0 !important;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    padding: 12px 0 7px !important;
+    line-height: 1.1;
+    letter-spacing: -1.7px;
+    color: #142e3d;
+}
+.mast p, .pending p, .result p, .foot { line-height:1.5; margin:0; }
+.mast p { font-size: 1.04rem; color: #425866; }
+[data-testid="stForm"], .pending, .result {
+    border: 1px solid #d6e0e4;
+    border-radius: 18px;
+    background: white;
+    overflow: hidden;
+    box-shadow: 0 5px 12px rgba(23, 55, 65, .035);
+}
+[data-testid="stForm"] { padding: 23px 26px 25px; }
+.section, .result h2, .pending h2 {
+    font-size: 1.45rem;
+    color: #142e3d;
+    margin:0;
+    padding:0;
+    letter-spacing: -.55px;
+    line-height:1.25;
+}
+[data-testid="stForm"] label p { font-weight: 550; font-size: .94rem; }
+[data-testid="stFormSubmitButton"] button { min-height: 45px; margin-top: 3px; }
+[data-testid="stFormSubmitButton"] p { font-weight: 650; }
+.forecast { background:#123447; padding: 25px 28px; color:#fff; }
+.forecast .eyebrow { color:#a3e5d3; }
+.number { font-size: 3.3rem; line-height:1.17; font-weight:700; letter-spacing: -1.8px; margin:12px 0 5px; }
+.number span { font-weight:450; font-size:1.05rem; letter-spacing:0; white-space: nowrap; }
+.byline { color:#d5e4e9; font-size: 0.92rem; }
+.decision, .pending { padding:24px 28px; }
+.result h2, .pending h2 { padding:7px 0; }
+.quiet { background:#e2f5ed; color:#095848; }
+.busy { background:#fff2d7; color:#804409; }
+.decision h2 { color: inherit; }
+.pending { border-top: 4px solid #123447; }
+.pending .eyebrow { color:#006759; }
+.pending .example { margin-top: 22px; padding-top:16px; border-top:1px solid #d6e0e4; color:#506875; }
+[data-testid="stExpander"] { background:white; border-radius: 12px; }
+.foot { border-top:1px solid #cbd9db; padding:16px 0; margin-top:8px; color:#455e6a; font-size: .94rem; }
+.foot b { color:#193945; margin-right:8px; }
+@media (max-width: 720px) {
+    [data-testid="stMainBlockContainer"] { padding:3.3rem 1rem 1rem; }
+    [data-testid="stForm"], .forecast, .decision, .pending { padding:20px; }
+    .number { font-size:2.7rem; }
+}
+.mast .brand::before {
+    content: "";
+    width: 35px;
+    height: 25px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 25' fill='none' stroke='%23006759' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='17' r='6.5'/%3E%3Ccircle cx='30' cy='17' r='6.5'/%3E%3Cpath d='M8 17L15 6H25L18 17H8M18 17L13 3M10 3H16M30 17L24 2H29'/%3E%3C/svg%3E") center / contain no-repeat;
+}
